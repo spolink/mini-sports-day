@@ -1,0 +1,2073 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>미니 명랑운동회</title>
+<style>
+  :root {
+    --primary: #4361ee;
+    --primary-light: #eef0ff;
+    --accent: #f72585;
+    --gold: #ffd60a;
+    --silver: #adb5bd;
+    --bronze: #cd7f32;
+    --bg: #f8f9fa;
+    --card: #ffffff;
+    --text: #212529;
+    --text-light: #6c757d;
+    --border: #dee2e6;
+    --success: #2ec4b6;
+    --danger: #e63946;
+    --round-a: #4361ee;
+    --round-b: #f72585;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    font-family: 'Segoe UI', -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* Header */
+  .header {
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    color: white;
+    padding: 20px 24px;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+  }
+  .header h1 { font-size: 1.6rem; font-weight: 800; letter-spacing: -0.5px; }
+  .header p { font-size: 0.85rem; opacity: 0.9; margin-top: 4px; }
+
+  /* Tabs */
+  .tabs {
+    display: flex;
+    background: var(--card);
+    border-bottom: 2px solid var(--border);
+    position: sticky;
+    top: 72px;
+    z-index: 99;
+    overflow-x: auto;
+  }
+  .tab {
+    flex: 1;
+    padding: 14px 8px;
+    text-align: center;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--text-light);
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s;
+    white-space: nowrap;
+    min-width: 80px;
+  }
+  .tab:hover { color: var(--primary); background: var(--primary-light); }
+  .tab.active { color: var(--primary); border-bottom-color: var(--primary); }
+  .tab .badge {
+    display: inline-block;
+    background: var(--accent);
+    color: white;
+    font-size: 0.7rem;
+    padding: 1px 7px;
+    border-radius: 10px;
+    margin-left: 4px;
+  }
+
+  /* Content */
+  .content { max-width: 960px; margin: 0 auto; padding: 20px 16px 100px; }
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* Cards */
+  .card {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 16px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    border: 1px solid var(--border);
+  }
+  .card h2 {
+    font-size: 1.1rem;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card h3 {
+    font-size: 0.95rem;
+    margin-bottom: 12px;
+    color: var(--text-light);
+  }
+
+  /* Forms */
+  label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 4px;
+    color: var(--text-light);
+  }
+  input, select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    font-size: 0.95rem;
+    transition: border-color 0.2s;
+    background: white;
+  }
+  input:focus, select:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(67,97,238,0.1);
+  }
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .form-group { margin-bottom: 14px; }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-primary { background: var(--primary); color: white; }
+  .btn-primary:hover { background: #3651d4; transform: translateY(-1px); }
+  .btn-accent { background: var(--accent); color: white; }
+  .btn-accent:hover { background: #d91e72; }
+  .btn-success { background: var(--success); color: white; }
+  .btn-success:hover { background: #25a89c; }
+  .btn-danger { background: var(--danger); color: white; }
+  .btn-danger:hover { background: #c5303c; }
+  .btn-outline {
+    background: transparent;
+    color: var(--primary);
+    border: 1.5px solid var(--primary);
+  }
+  .btn-outline:hover { background: var(--primary-light); }
+  .btn-sm { padding: 6px 14px; font-size: 0.82rem; }
+  .btn-block { width: 100%; justify-content: center; }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  /* Event List */
+  .event-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 8px;
+    background: #fafbfc;
+    transition: all 0.2s;
+  }
+  .event-item:hover { border-color: var(--primary); background: var(--primary-light); }
+  .event-num {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+  }
+  .event-info { flex: 1; }
+  .event-info .name { font-weight: 600; font-size: 0.95rem; }
+  .event-info .meta { font-size: 0.8rem; color: var(--text-light); margin-top: 2px; }
+  .event-actions { display: flex; gap: 6px; }
+  .type-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 0.72rem;
+    font-weight: 700;
+  }
+  .type-a { background: #e8edff; color: var(--round-a); }
+  .type-b { background: #ffe5f1; color: var(--round-b); }
+
+  /* Score Table */
+  .score-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1.5px solid var(--border);
+  }
+  .score-table th, .score-table td {
+    padding: 10px 14px;
+    text-align: center;
+    font-size: 0.88rem;
+  }
+  .score-table thead th {
+    background: var(--primary);
+    color: white;
+    font-weight: 600;
+    font-size: 0.82rem;
+  }
+  .score-table tbody tr { border-bottom: 1px solid var(--border); }
+  .score-table tbody tr:nth-child(even) { background: #f8f9fb; }
+  .score-table tbody tr:hover { background: var(--primary-light); }
+  .score-table .total-row {
+    background: #1a1a2e !important;
+    color: white;
+    font-weight: 700;
+    font-size: 1rem;
+  }
+  .score-table .rank-1 { color: var(--gold); }
+  .score-table .rank-2 { color: var(--silver); }
+  .score-table .rank-3 { color: var(--bronze); }
+
+  /* Match Card */
+  .match-card {
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 10px;
+    background: #fafbfc;
+  }
+  .match-card.completed { border-color: var(--success); background: #f0faf9; }
+  .match-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+  .match-teams {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    justify-content: center;
+    font-size: 1.1rem;
+    font-weight: 700;
+  }
+  .match-teams .vs {
+    font-size: 0.8rem;
+    color: var(--accent);
+    font-weight: 800;
+  }
+  .match-teams .team-name {
+    padding: 4px 16px;
+    border-radius: 8px;
+    background: var(--primary-light);
+    min-width: 60px;
+    text-align: center;
+  }
+  .match-teams .team-name.winner { background: var(--gold); color: #333; }
+  .rank-select {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .rank-select select {
+    width: auto;
+    min-width: 80px;
+  }
+
+  /* Dashboard */
+  .dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+  .stat-card {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    border: 1.5px solid var(--border);
+    transition: transform 0.2s;
+  }
+  .stat-card:hover { transform: translateY(-2px); }
+  .stat-card .stat-value {
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: var(--primary);
+  }
+  .stat-card .stat-label {
+    font-size: 0.82rem;
+    color: var(--text-light);
+    margin-top: 4px;
+  }
+
+  /* Podium */
+  .podium {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 8px;
+    margin: 30px 0;
+    height: 250px;
+  }
+  .podium-item {
+    text-align: center;
+    border-radius: 12px 12px 0 0;
+    padding: 16px 20px;
+    min-width: 120px;
+    color: white;
+    font-weight: 700;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 4px;
+  }
+  .podium-1 { background: linear-gradient(180deg, #ffd60a, #e6ac00); height: 100%; order: 2; }
+  .podium-2 { background: linear-gradient(180deg, #adb5bd, #868e96); height: 70%; order: 1; }
+  .podium-3 { background: linear-gradient(180deg, #cd7f32, #a0622a); height: 50%; order: 3; }
+  .podium-rank { font-size: 2rem; }
+  .podium-team { font-size: 1.1rem; }
+  .podium-score { font-size: 0.85rem; opacity: 0.9; }
+
+  /* Progress */
+  .progress-bar {
+    height: 8px;
+    background: var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    margin: 8px 0;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    border-radius: 4px;
+    transition: width 0.5s ease;
+  }
+
+  /* Chart bars */
+  .bar-chart {
+    display: flex;
+    gap: 16px;
+    align-items: flex-end;
+    height: 180px;
+    padding: 0 20px;
+    margin: 20px 0;
+  }
+  .bar-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+  .bar {
+    width: 100%;
+    max-width: 80px;
+    border-radius: 8px 8px 0 0;
+    transition: height 0.6s ease;
+    position: relative;
+  }
+  .bar-value {
+    position: absolute;
+    top: -24px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-weight: 700;
+    font-size: 0.9rem;
+  }
+  .bar-label { font-size: 0.85rem; font-weight: 600; color: var(--text-light); }
+
+  /* Team Colors */
+  .team-1 { --team-color: #4361ee; }
+  .team-2 { --team-color: #f72585; }
+  .team-3 { --team-color: #2ec4b6; }
+  .team-4 { --team-color: #ff9f1c; }
+  .team-5 { --team-color: #7209b7; }
+  .team-6 { --team-color: #06d6a0; }
+
+  .team-colors { display: flex; gap: 4px; }
+  .team-dot {
+    width: 12px; height: 12px;
+    border-radius: 50%;
+  }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    .form-row { grid-template-columns: 1fr; }
+    .header h1 { font-size: 1.3rem; }
+    .podium-item { min-width: 90px; padding: 12px; }
+    .match-teams { font-size: 0.95rem; }
+    .dashboard-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  /* Score input in match */
+  .score-input-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 4px 0;
+  }
+  .score-input-group label {
+    min-width: 50px;
+    margin: 0;
+    font-weight: 600;
+  }
+
+  /* Event section in competition */
+  .event-section {
+    margin-bottom: 24px;
+  }
+  .event-section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    background: linear-gradient(135deg, var(--primary), #5a78f0);
+    color: white;
+    border-radius: 10px 10px 0 0;
+    margin-bottom: 0;
+  }
+  .event-section-header h3 { color: white; margin: 0; font-size: 1rem; }
+  .event-section-body {
+    border: 1.5px solid var(--border);
+    border-top: none;
+    border-radius: 0 0 10px 10px;
+    padding: 16px;
+  }
+
+  .status-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+  .status-dot.pending { background: var(--silver); }
+  .status-dot.done { background: var(--success); }
+
+  .hidden { display: none !important; }
+
+  /* Score Setting Table */
+  .score-setting {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin: 4px 0;
+    flex-wrap: wrap;
+  }
+  .score-setting label { min-width: 40px; margin: 0; }
+  .score-setting input { width: 80px; }
+
+  .alert {
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    font-size: 0.88rem;
+  }
+  .alert-info { background: #e8edff; color: var(--primary); border: 1px solid #c5d0ff; }
+  .alert-warning { background: #fff3cd; color: #856404; border: 1px solid #ffc107; }
+  .alert-success { background: #d4edda; color: #155724; border: 1px solid #28a745; }
+
+  /* Print */
+  @media print {
+    .header, .tabs { position: static; }
+    .btn, .tab { page-break-inside: avoid; }
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--text-light);
+  }
+  .empty-state .icon { font-size: 3rem; margin-bottom: 12px; }
+
+  /* GAS Setup Wizard */
+  .gas-step {
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 8px;
+    overflow: hidden;
+  }
+  .gas-step-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px;
+    cursor: pointer;
+    background: #fafbfc;
+    transition: background 0.2s;
+  }
+  .gas-step-header:hover { background: var(--primary-light); }
+  .gas-step-num {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+  }
+  .gas-step-arrow {
+    margin-left: auto;
+    font-size: 0.8rem;
+    color: var(--text-light);
+    transition: transform 0.2s;
+  }
+  .gas-step-body {
+    padding: 12px 16px 16px;
+    border-top: 1px solid var(--border);
+    font-size: 0.88rem;
+    line-height: 1.6;
+  }
+
+  /* Confetti animation */
+  @keyframes confetti-fall {
+    0% { transform: translateY(-100vh) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+  }
+  .confetti {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    top: 0;
+    z-index: 1000;
+    animation: confetti-fall 3s ease-in-out forwards;
+    pointer-events: none;
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1 id="appTitle">미니 명랑운동회</h1>
+  <p id="appSubtitle">체험 프로그램 점수 관리 시스템</p>
+</div>
+
+<div class="tabs">
+  <div class="tab active" data-page="setup">설정</div>
+  <div class="tab" data-page="events">종목 관리</div>
+  <div class="tab" data-page="competition">경기 진행</div>
+  <div class="tab" data-page="dashboard">대시보드</div>
+  <div class="tab" data-page="results">최종 결과</div>
+</div>
+
+<div class="content">
+
+  <!-- ==================== 설정 페이지 ==================== -->
+  <div id="setup" class="page active">
+    <div class="card">
+      <h2>기본 설정</h2>
+      <div class="form-row">
+        <div class="form-group">
+          <label>참가 학년</label>
+          <input type="number" id="grade" value="3" min="0" max="99" placeholder="예: 3">
+          <span style="font-size:0.78rem;color:var(--text-light);">0 입력 시 학년 표시 없음</span>
+        </div>
+        <div class="form-group">
+          <label>참가 반 수</label>
+          <input type="number" id="teamCount" value="3" min="2" max="99" placeholder="예: 3">
+          <span style="font-size:0.78rem;color:var(--text-light);">2 이상 입력</span>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>대회 명칭</label>
+        <input type="text" id="eventTitle" value="미니 명랑운동회" placeholder="예: 미니 명랑운동회">
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Google Sheets 연동</h2>
+      <div id="gasSetupArea">
+        <!-- 연결 완료 상태 (URL 저장됨) -->
+        <div id="gasConnected" style="display:none;">
+          <div class="alert alert-success" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+            <span>Google Sheets 연결됨</span>
+            <span id="gasConnectedUrl" style="font-size:0.78rem;opacity:0.8;word-break:break-all;"></span>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="btn btn-sm btn-success" onclick="testGasConnection()">연결 테스트</button>
+            <button class="btn btn-sm btn-outline" onclick="showGasSetup()">설정 변경</button>
+            <button class="btn btn-sm btn-danger" onclick="disconnectGas()">연결 해제</button>
+          </div>
+          <div id="gasStatus" style="font-size:0.82rem;margin-top:6px;"></div>
+        </div>
+
+        <!-- 설정 마법사 (URL 미저장 시) -->
+        <div id="gasWizard">
+          <div class="alert alert-info" style="margin-bottom:16px;">
+            종목 DB를 Google Sheets에 저장하면 어디서든 불러올 수 있습니다.<br>
+            아래 3단계만 따라하면 됩니다. (최초 1회만 설정)
+          </div>
+
+          <!-- STEP 1 -->
+          <div class="gas-step">
+            <div class="gas-step-header" onclick="toggleGasStep(1)">
+              <span class="gas-step-num">1</span>
+              <strong>새 Google 스프레드시트 만들기</strong>
+              <span class="gas-step-arrow" id="stepArrow1">&#9660;</span>
+            </div>
+            <div class="gas-step-body" id="stepBody1" style="display:none;">
+              <p>아래 버튼을 클릭하면 새 스프레드시트가 열립니다.</p>
+              <button class="btn btn-sm btn-primary" onclick="window.open('https://sheets.google.com/create','_blank')">
+                Google Sheets 새로 만들기
+              </button>
+              <p style="margin-top:8px;">열린 시트의 <strong>주소창 URL</strong>에서 아래 부분을 복사하세요:</p>
+              <div style="background:#1a1a2e;color:#ffd60a;padding:10px 14px;border-radius:8px;font-size:0.82rem;margin:8px 0;word-break:break-all;">
+                https://docs.google.com/spreadsheets/d/<strong style="color:#f72585;text-decoration:underline;">이 부분이 시트 ID</strong>/edit
+              </div>
+              <div class="form-group" style="margin-top:8px;">
+                <label>시트 ID 붙여넣기</label>
+                <input type="text" id="gasSheetId" placeholder="예: 1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgVE2upms">
+              </div>
+            </div>
+          </div>
+
+          <!-- STEP 2 -->
+          <div class="gas-step">
+            <div class="gas-step-header" onclick="toggleGasStep(2)">
+              <span class="gas-step-num">2</span>
+              <strong>Apps Script 코드 붙여넣기</strong>
+              <span class="gas-step-arrow" id="stepArrow2">&#9660;</span>
+            </div>
+            <div class="gas-step-body" id="stepBody2" style="display:none;">
+              <ol style="font-size:0.85rem;line-height:1.8;padding-left:20px;">
+                <li>스프레드시트 상단 메뉴에서 <strong>확장 프로그램 > Apps Script</strong> 클릭</li>
+                <li>에디터가 열리면 기존 코드를 <strong>전부 지우고</strong></li>
+                <li>아래 버튼으로 코드를 복사한 뒤 <strong>붙여넣기</strong></li>
+              </ol>
+              <button class="btn btn-sm btn-accent" onclick="copyGasCode()">
+                코드 복사하기 (클릭 한번!)
+              </button>
+              <span id="copyResult" style="font-size:0.82rem;margin-left:8px;"></span>
+              <div style="margin-top:10px;">
+                <details>
+                  <summary style="cursor:pointer;font-size:0.82rem;color:var(--primary);">복사될 코드 미리보기</summary>
+                  <pre id="gasCodePreview" style="background:#f0f0f0;padding:12px;border-radius:8px;font-size:0.75rem;max-height:200px;overflow:auto;margin-top:6px;white-space:pre-wrap;"></pre>
+                </details>
+              </div>
+            </div>
+          </div>
+
+          <!-- STEP 3 -->
+          <div class="gas-step">
+            <div class="gas-step-header" onclick="toggleGasStep(3)">
+              <span class="gas-step-num">3</span>
+              <strong>웹 앱으로 배포하기</strong>
+              <span class="gas-step-arrow" id="stepArrow3">&#9660;</span>
+            </div>
+            <div class="gas-step-body" id="stepBody3" style="display:none;">
+              <ol style="font-size:0.85rem;line-height:1.8;padding-left:20px;">
+                <li>Apps Script 에디터 오른쪽 위 <strong>"배포" > "새 배포"</strong> 클릭</li>
+                <li>왼쪽 톱니바퀴 옆 <strong>"유형 선택" > "웹 앱"</strong> 선택</li>
+                <li>설정:
+                  <ul style="margin:4px 0 4px 16px;">
+                    <li>설명: 아무거나 (예: 명랑운동회)</li>
+                    <li>실행 계정: <strong>본인</strong></li>
+                    <li>액세스 권한: <strong>"모든 사용자"</strong></li>
+                  </ul>
+                </li>
+                <li><strong>"배포"</strong> 클릭</li>
+                <li>권한 승인 팝업 → <strong>"고급" > "안전하지 않은 페이지로 이동"</strong> 클릭하여 허용</li>
+                <li>나온 <strong>URL을 복사</strong>해서 아래에 붙여넣기</li>
+              </ol>
+              <div class="form-group" style="margin-top:8px;">
+                <label>배포 URL 붙여넣기</label>
+                <input type="text" id="gasUrl" placeholder="https://script.google.com/macros/s/...../exec"
+                  style="font-size:0.85rem;">
+              </div>
+              <button class="btn btn-primary" onclick="completeGasSetup()" style="margin-top:8px;">
+                연결 완료!
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>점수 체계 설정</h2>
+      <div class="alert alert-info">
+        순위별 점수를 설정합니다. 참가 반 수에 따라 순위가 자동 생성됩니다.
+      </div>
+      <div id="scoreSettings"></div>
+    </div>
+
+    <div class="card">
+      <h2>반 이름 설정</h2>
+      <div id="teamNames"></div>
+    </div>
+
+    <button class="btn btn-primary btn-block" onclick="applySettings()">
+      설정 적용하기
+    </button>
+  </div>
+
+  <!-- ==================== 종목 관리 페이지 ==================== -->
+  <div id="events" class="page">
+    <div class="card">
+      <h2>종목 추가</h2>
+
+      <!-- 저장된 종목 DB에서 불러오기 -->
+      <div class="form-group">
+        <label>저장된 종목에서 불러오기</label>
+        <div style="display:flex;gap:6px;">
+          <select id="savedEventSelect" style="flex:1;">
+            <option value="">-- 직접 입력 또는 저장된 종목 선택 --</option>
+          </select>
+          <button class="btn btn-sm btn-primary" onclick="loadFromSavedEvent()">불러오기</button>
+        </div>
+      </div>
+
+      <hr style="border:none;border-top:1px solid var(--border);margin:14px 0;">
+
+      <div class="form-group">
+        <label>종목 이름</label>
+        <input type="text" id="newEventName" placeholder="예: 큰공굴리기">
+      </div>
+      <div class="form-group">
+        <label>종목 설명 / 규칙</label>
+        <textarea id="newEventDesc" rows="3" placeholder="경기 방법, 승리 조건, 특이사항 등을 입력하세요"
+          style="width:100%;padding:10px 12px;border:1.5px solid var(--border);border-radius:8px;font-size:0.9rem;resize:vertical;font-family:inherit;"></textarea>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>장비 수량</label>
+          <select id="newEventEquip">
+            <!-- dynamically filled -->
+          </select>
+        </div>
+        <div class="form-group">
+          <label>배점 배수</label>
+          <select id="newEventMultiplier">
+            <option value="1.0">x1.0 (기본)</option>
+            <option value="1.5">x1.5 (1.5배)</option>
+            <option value="2.0">x2.0 (2배)</option>
+            <option value="2.5">x2.5 (2.5배)</option>
+            <option value="3.0">x3.0 (3배)</option>
+          </select>
+          <span style="font-size:0.78rem;color:var(--text-light);">마지막 역전 종목에 높은 배수 추천</span>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>경기 유형 (자동 결정)</label>
+        <input type="text" id="newEventType" readonly value="장비 수에 따라 자동 결정">
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-primary" onclick="addEvent()">종목 추가</button>
+        <button class="btn btn-outline" onclick="loadDefaultEvents()">기본 종목 불러오기</button>
+        <button class="btn btn-success btn-sm" onclick="saveCurrentEventToDB()" title="입력 중인 종목을 DB에 저장">종목 DB에 저장</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>종목 목록 <span id="eventCountBadge" class="type-badge type-a">0개</span></h2>
+      <div id="eventList">
+        <div class="empty-state">
+          <div class="icon">+</div>
+          <p>종목을 추가하거나 기본 종목을 불러오세요</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>종목 DB (저장소) <span id="dbCountBadge" class="type-badge type-a" style="background:#d4edda;color:#155724;">0개</span></h2>
+      <p style="font-size:0.82rem;color:var(--text-light);margin-bottom:12px;">
+        종목을 추가하면 로컬 + Google Sheets에 자동 저장됩니다. 동기화 버튼으로 시트와 맞출 수 있습니다.
+      </p>
+      <div style="display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap;">
+        <button class="btn btn-sm btn-primary" onclick="syncFromSheets()">시트에서 불러오기</button>
+        <button class="btn btn-sm btn-success" onclick="syncToSheets()">시트로 업로드</button>
+      </div>
+      <div id="syncStatus" style="font-size:0.82rem;margin-bottom:10px;"></div>
+      <div id="dbList"></div>
+    </div>
+
+    <div class="card">
+      <h2>유형 안내</h2>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;">
+        <div>
+          <span class="type-badge type-a">유형 A: 동시 대결</span>
+          <p style="font-size:0.82rem;color:var(--text-light);margin-top:4px;">
+            장비 >= 반 수 : 전 팀 동시 경기, 순위별 점수
+          </p>
+        </div>
+        <div>
+          <span class="type-badge type-b">유형 B: 라운드로빈</span>
+          <p style="font-size:0.82rem;color:var(--text-light);margin-top:4px;">
+            장비 < 반 수 : 2팀씩 대결, 승점 합산 후 순위
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 경기 진행 페이지 ==================== -->
+  <div id="competition" class="page">
+    <div id="competitionContent">
+      <div class="empty-state">
+        <div class="icon">...</div>
+        <p>먼저 설정과 종목을 등록해주세요</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 대시보드 페이지 ==================== -->
+  <div id="dashboard" class="page">
+    <div id="dashboardContent">
+      <div class="empty-state">
+        <div class="icon">...</div>
+        <p>경기를 진행하면 실시간 현황이 표시됩니다</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 최종 결과 페이지 ==================== -->
+  <div id="results" class="page">
+    <div id="resultsContent">
+      <div class="empty-state">
+        <div class="icon">...</div>
+        <p>모든 경기가 완료되면 최종 결과가 표시됩니다</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// ==================== State ====================
+const state = {
+  grade: 3,
+  teamCount: 3,
+  title: '미니 명랑운동회',
+  teams: [],
+  scoreTable: [], // [100, 80, 60, ...]
+  events: [],     // { id, name, equipCount, type:'A'|'B', matches:[], results:{} }
+};
+
+const TEAM_COLORS_BASE = ['#4361ee','#f72585','#2ec4b6','#ff9f1c','#7209b7','#06d6a0','#e63946','#457b9d','#264653','#e76f51','#2a9d8f','#023e8a','#d62828','#f4a261','#6a4c93','#1d3557'];
+
+function getTeamColor(index) {
+  if (index < TEAM_COLORS_BASE.length) return TEAM_COLORS_BASE[index];
+  // Generate deterministic color for larger team counts
+  const hue = (index * 137.508) % 360;
+  return `hsl(${Math.round(hue)}, 65%, 50%)`;
+}
+
+// ==================== Init ====================
+document.addEventListener('DOMContentLoaded', () => {
+  initTabs();
+  updateSetupUI();
+  refreshSavedEventSelect();
+  renderDBList();
+  // Google Sheets 연동 UI 초기화
+  updateGasUI();
+  document.getElementById('teamCount').addEventListener('input', updateSetupUI);
+  document.getElementById('grade').addEventListener('input', updateSetupUI);
+  document.getElementById('newEventEquip').addEventListener('change', updateEventTypePreview);
+  document.getElementById('eventTitle').addEventListener('input', e => {
+    state.title = e.target.value;
+    document.getElementById('appTitle').textContent = state.title || '미니 명랑운동회';
+  });
+});
+
+function initTabs() {
+  document.querySelectorAll('.tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      tab.classList.add('active');
+      document.getElementById(tab.dataset.page).classList.add('active');
+      if (tab.dataset.page === 'dashboard') renderDashboard();
+      if (tab.dataset.page === 'results') renderResults();
+      if (tab.dataset.page === 'competition') renderCompetition();
+      if (tab.dataset.page === 'events') { refreshSavedEventSelect(); renderDBList(); }
+    });
+  });
+}
+
+// ==================== Setup ====================
+function updateSetupUI() {
+  let tc = parseInt(document.getElementById('teamCount').value) || 2;
+  if (tc < 2) { tc = 2; document.getElementById('teamCount').value = 2; }
+  state.teamCount = tc;
+
+  // Score settings — auto-calculate: 1st=100, evenly spaced down, min 10
+  const scoreDiv = document.getElementById('scoreSettings');
+  let html = '';
+  const step = tc > 1 ? Math.floor(80 / (tc - 1)) : 0;
+  for (let i = 1; i <= tc; i++) {
+    const val = Math.max(10, 100 - (i - 1) * step);
+    html += `<div class="score-setting">
+      <label>${i}위:</label>
+      <input type="number" id="score_${i}" value="${val}" min="0" max="1000" step="10">
+      <span style="font-size:0.8rem;color:var(--text-light)">점</span>
+    </div>`;
+  }
+  scoreDiv.innerHTML = html;
+
+  // Team names
+  const teamDiv = document.getElementById('teamNames');
+  html = '<div class="form-row">';
+  for (let i = 1; i <= tc; i++) {
+    html += `<div class="form-group">
+      <label style="display:flex;align-items:center;gap:6px;">
+        <span class="team-dot" style="background:${getTeamColor(i-1)}"></span> ${i}반 이름
+      </label>
+      <input type="text" id="team_${i}" value="${i}반" placeholder="${i}반">
+    </div>`;
+    if (i % 2 === 0 && i < tc) html += '</div><div class="form-row">';
+  }
+  html += '</div>';
+  teamDiv.innerHTML = html;
+
+  // Equipment select
+  const equipSel = document.getElementById('newEventEquip');
+  equipSel.innerHTML = '';
+  for (let i = 1; i <= tc + 2; i++) {
+    const opt = document.createElement('option');
+    opt.value = i;
+    opt.textContent = `${i}개`;
+    if (i === tc) opt.selected = true;
+    equipSel.appendChild(opt);
+  }
+  updateEventTypePreview();
+}
+
+function updateEventTypePreview() {
+  const equip = parseInt(document.getElementById('newEventEquip').value);
+  const tc = state.teamCount;
+  const typeInput = document.getElementById('newEventType');
+  if (equip >= tc) {
+    typeInput.value = '유형 A: 동시 대결 (전 팀 동시 경기)';
+  } else {
+    typeInput.value = '유형 B: 라운드로빈 (2팀씩 대결)';
+  }
+}
+
+function applySettings() {
+  const tc = parseInt(document.getElementById('teamCount').value);
+  state.grade = parseInt(document.getElementById('grade').value);
+  state.teamCount = tc;
+  state.title = document.getElementById('eventTitle').value || '미니 명랑운동회';
+
+  state.teams = [];
+  state.scoreTable = [];
+  for (let i = 1; i <= tc; i++) {
+    state.teams.push({
+      id: i,
+      name: document.getElementById(`team_${i}`).value || `${i}반`,
+      color: getTeamColor(i-1)
+    });
+    state.scoreTable.push(parseInt(document.getElementById(`score_${i}`).value) || 0);
+  }
+
+  document.getElementById('appTitle').textContent = state.title;
+  const gradeText = state.grade === 0 ? '' : `${state.grade}학년 `;
+  document.getElementById('appSubtitle').textContent = `${gradeText}${tc}개 반 대결`;
+
+  // Rebuild events matches if needed
+  state.events.forEach(ev => {
+    ev.type = ev.equipCount >= tc ? 'A' : 'B';
+    ev.matches = generateMatches(ev);
+    ev.results = {};
+  });
+
+  alert('설정이 적용되었습니다!');
+  renderEventList();
+}
+
+// ==================== Events ====================
+function addEvent() {
+  const name = document.getElementById('newEventName').value.trim();
+  if (!name) { alert('종목 이름을 입력하세요'); return; }
+  const desc = document.getElementById('newEventDesc').value.trim();
+  const equip = parseInt(document.getElementById('newEventEquip').value);
+  const multiplier = parseFloat(document.getElementById('newEventMultiplier').value) || 1.0;
+  const tc = state.teamCount;
+  const type = equip >= tc ? 'A' : 'B';
+
+  const ev = {
+    id: Date.now(),
+    name,
+    description: desc,
+    equipCount: equip,
+    multiplier,
+    type,
+    matches: [],
+    results: {}
+  };
+  ev.matches = generateMatches(ev);
+  state.events.push(ev);
+
+  // Auto-save to DB
+  saveEventToDB({ name, description: desc, equipCount: equip, multiplier });
+
+  document.getElementById('newEventName').value = '';
+  document.getElementById('newEventDesc').value = '';
+  document.getElementById('newEventMultiplier').value = '1.0';
+  renderEventList();
+}
+
+function loadDefaultEvents() {
+  const defaults = [
+    { name: '큰공굴리기', equip: 3, multiplier: 1.0,
+      desc: '3팀 동시에 대형 공을 굴려 반환점을 돌아 먼저 도착하는 팀이 승리. 공이 코스를 이탈하면 이탈 지점에서 다시 시작.' },
+    { name: '파도를넘어서', equip: 2, multiplier: 1.0,
+      desc: '긴 통에 줄을 달아 양쪽 2명이 줄을 잡고 굴림. 나머지 학생들은 굴러오는 통을 점프로 넘기. 반환점을 돌아 먼저 도착한 팀 승리. 통에 다리가 걸리면 걸린 지점에서 재시작.' },
+    { name: '전략줄다리기', equip: 3, multiplier: 1.0,
+      desc: '3팀이 Y자 형태로 동시에 줄다리기. 중앙 표식을 자기 영역으로 먼저 끌어온 팀이 1위. 전략적 인원 배치가 핵심.' },
+    { name: '협동팀타워', equip: 3, multiplier: 1.0,
+      desc: '주어진 재료로 제한시간 내 가장 높은 타워 쌓기. 타워는 3초 이상 유지해야 인정. 높이 순으로 순위 결정.' },
+    { name: '협동바운스공튀기기', equip: 2, multiplier: 1.0,
+      desc: '팀원들이 천을 함께 잡고 공을 튀기기. 제한시간 내 더 많이 튀긴 팀 승리. 공이 천에서 벗어나면 다시 올려놓고 계속.' },
+    { name: '반별 계주', equip: 3, multiplier: 1.5,
+      desc: '반 대표 주자들이 바통을 이어받아 릴레이. 최종 주자가 먼저 도착한 순서로 순위 결정. 바통 떨어뜨리면 주워서 이어달리기. 역전 가능한 마지막 종목!' },
+  ];
+  state.events = [];
+  const tc = state.teamCount;
+  defaults.forEach((d, i) => {
+    const equip = Math.min(d.equip, tc + 2);
+    const type = equip >= tc ? 'A' : 'B';
+    const ev = { id: Date.now() + i, name: d.name, description: d.desc, equipCount: equip, multiplier: d.multiplier, type, matches: [], results: {} };
+    ev.matches = generateMatches(ev);
+    state.events.push(ev);
+    // Save to DB
+    saveEventToDB({ name: d.name, description: d.desc, equipCount: d.equip, multiplier: d.multiplier });
+  });
+  renderEventList();
+}
+
+function generateMatches(ev) {
+  const tc = state.teamCount;
+  if (ev.type === 'A') {
+    // Single simultaneous match with all teams
+    return [{ id: 1, teams: state.teams.map(t => t.id), type: 'simultaneous' }];
+  } else {
+    // Round-robin: every pair
+    const matches = [];
+    let mid = 1;
+    for (let i = 0; i < tc; i++) {
+      for (let j = i + 1; j < tc; j++) {
+        matches.push({
+          id: mid++,
+          teams: [state.teams[i].id, state.teams[j].id],
+          type: 'versus'
+        });
+      }
+    }
+    return matches;
+  }
+}
+
+function toggleDesc(id) {
+  const el = document.getElementById(`desc_${id}`);
+  if (el) el.style.display = el.style.display === 'none' ? 'block' : 'none';
+}
+
+function setEquipCount(id, value) {
+  const ev = state.events.find(e => e.id === id);
+  if (!ev) return;
+  ev.equipCount = parseInt(value) || 1;
+  ev.type = ev.equipCount >= state.teamCount ? 'A' : 'B';
+  ev.matches = generateMatches(ev);
+  ev.results = {}; // 장비 수 변경 시 기존 결과 초기화
+  renderEventList();
+}
+
+function setMultiplier(id, value) {
+  const ev = state.events.find(e => e.id === id);
+  if (ev) ev.multiplier = parseFloat(value) || 1.0;
+  renderEventList();
+}
+
+// ==================== Event DB (localStorage + Google Sheets) ====================
+const EVENT_DB_KEY = 'miniSportsDay_eventDB';
+const GAS_URL_KEY = 'miniSportsDay_gasUrl';
+
+function getGasUrl() {
+  return localStorage.getItem(GAS_URL_KEY) || '';
+}
+
+// ---- GAS Setup Wizard ----
+function getGasCode(sheetId) {
+  const id = sheetId || '여기에_시트ID_붙여넣기';
+  return `// [미니 명랑운동회] Google Sheets 연동 코드
+// 자동 생성됨 - 그대로 사용하세요
+
+const SHEET_ID = '${id}';
+const SHEET_NAME = '종목DB';
+
+function getSheet() {
+  const ss = SpreadsheetApp.openById(SHEET_ID);
+  let sheet = ss.getSheetByName(SHEET_NAME);
+  if (!sheet) {
+    sheet = ss.insertSheet(SHEET_NAME);
+    sheet.appendRow(['종목명', '설명', '장비수', '배점배수', '저장일시']);
+  }
+  return sheet;
+}
+
+function doGet(e) {
+  try {
+    const sheet = getSheet();
+    const data = sheet.getDataRange().getValues();
+    const events = [];
+    for (let i = 1; i < data.length; i++) {
+      if (!data[i][0]) continue;
+      events.push({ name: data[i][0], description: data[i][1]||'', equipCount: Number(data[i][2])||3, multiplier: Number(data[i][3])||1.0, savedAt: data[i][4]||'' });
+    }
+    return ContentService.createTextOutput(JSON.stringify({ success: true, events })).setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    return ContentService.createTextOutput(JSON.stringify({ success: false, error: err.message })).setMimeType(ContentService.MimeType.JSON);
+  }
+}
+
+function doPost(e) {
+  try {
+    const body = JSON.parse(e.postData.contents);
+    if (body.action === 'save') { saveEvent(body.event); return ok('Saved'); }
+    if (body.action === 'saveBulk') { (body.events||[]).forEach(ev => { if(ev.name) saveEvent(ev); }); return ok('Bulk saved'); }
+    if (body.action === 'delete') { deleteEvent(body.name); return ok('Deleted'); }
+    return ok('Unknown action');
+  } catch (err) {
+    return ContentService.createTextOutput(JSON.stringify({ success: false, error: err.message })).setMimeType(ContentService.MimeType.JSON);
+  }
+}
+
+function ok(msg) { return ContentService.createTextOutput(JSON.stringify({ success: true, message: msg })).setMimeType(ContentService.MimeType.JSON); }
+
+function saveEvent(event) {
+  const sheet = getSheet();
+  const data = sheet.getDataRange().getValues();
+  const now = new Date().toISOString();
+  for (let i = 1; i < data.length; i++) {
+    if (data[i][0] === event.name) {
+      sheet.getRange(i+1,2).setValue(event.description||'');
+      sheet.getRange(i+1,3).setValue(Number(event.equipCount)||3);
+      sheet.getRange(i+1,4).setValue(Number(event.multiplier)||1.0);
+      sheet.getRange(i+1,5).setValue(now);
+      return;
+    }
+  }
+  sheet.appendRow([event.name, event.description||'', Number(event.equipCount)||3, Number(event.multiplier)||1.0, now]);
+}
+
+function deleteEvent(name) {
+  const sheet = getSheet();
+  const data = sheet.getDataRange().getValues();
+  for (let i = data.length-1; i >= 1; i--) {
+    if (data[i][0] === name) { sheet.deleteRow(i+1); return; }
+  }
+}`;
+}
+
+function toggleGasStep(num) {
+  const body = document.getElementById(`stepBody${num}`);
+  const arrow = document.getElementById(`stepArrow${num}`);
+  const isOpen = body.style.display !== 'none';
+  body.style.display = isOpen ? 'none' : 'block';
+  arrow.style.transform = isOpen ? '' : 'rotate(180deg)';
+}
+
+function copyGasCode() {
+  const sheetId = document.getElementById('gasSheetId').value.trim();
+  const code = getGasCode(sheetId);
+  navigator.clipboard.writeText(code).then(() => {
+    document.getElementById('copyResult').innerHTML = '<span style="color:var(--success);">복사 완료!</span>';
+  }).catch(() => {
+    // Fallback
+    const ta = document.createElement('textarea');
+    ta.value = code;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    document.getElementById('copyResult').innerHTML = '<span style="color:var(--success);">복사 완료!</span>';
+  });
+  // Update preview
+  document.getElementById('gasCodePreview').textContent = code;
+}
+
+function completeGasSetup() {
+  const url = document.getElementById('gasUrl').value.trim();
+  if (!url) { alert('배포 URL을 붙여넣어 주세요.'); return; }
+  if (!url.startsWith('https://script.google.com/')) {
+    if (!confirm('URL이 Google Apps Script 형식이 아닌 것 같습니다. 그래도 저장할까요?')) return;
+  }
+  localStorage.setItem(GAS_URL_KEY, url);
+  updateGasUI();
+  testGasConnection();
+}
+
+function showGasSetup() {
+  document.getElementById('gasConnected').style.display = 'none';
+  document.getElementById('gasWizard').style.display = 'block';
+  // Pre-fill URL
+  const urlInput = document.getElementById('gasUrl');
+  if (urlInput) urlInput.value = getGasUrl();
+}
+
+function disconnectGas() {
+  if (!confirm('Google Sheets 연결을 해제할까요? (로컬 데이터는 유지됩니다)')) return;
+  localStorage.removeItem(GAS_URL_KEY);
+  updateGasUI();
+}
+
+function updateGasUI() {
+  const url = getGasUrl();
+  const connected = document.getElementById('gasConnected');
+  const wizard = document.getElementById('gasWizard');
+  if (url) {
+    connected.style.display = 'block';
+    wizard.style.display = 'none';
+    document.getElementById('gasConnectedUrl').textContent = url.substring(0, 60) + '...';
+  } else {
+    connected.style.display = 'none';
+    wizard.style.display = 'block';
+  }
+}
+
+async function testGasConnection() {
+  const url = getGasUrl();
+  if (!url) { alert('Apps Script URL을 먼저 입력하세요.'); return; }
+  const statusEl = document.getElementById('gasStatus');
+  statusEl.innerHTML = '<span style="color:var(--primary);">연결 테스트 중...</span>';
+  try {
+    const res = await fetch(url + '?action=list');
+    const data = await res.json();
+    if (data.success) {
+      statusEl.innerHTML = `<span style="color:var(--success);">연결 성공! 시트에 ${data.events.length}개 종목이 저장되어 있습니다.</span>`;
+    } else {
+      statusEl.innerHTML = `<span style="color:var(--danger);">응답 오류: ${data.error}</span>`;
+    }
+  } catch (err) {
+    statusEl.innerHTML = `<span style="color:var(--danger);">연결 실패: ${err.message}</span>`;
+  }
+}
+
+function getEventDB() {
+  try {
+    return JSON.parse(localStorage.getItem(EVENT_DB_KEY)) || [];
+  } catch { return []; }
+}
+
+function saveEventDBLocal(db) {
+  localStorage.setItem(EVENT_DB_KEY, JSON.stringify(db));
+}
+
+// Google Sheets에 단일 종목 저장
+async function saveEventToSheet(event) {
+  const url = getGasUrl();
+  if (!url) return;
+  try {
+    await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain' },
+      body: JSON.stringify({ action: 'save', event }),
+      mode: 'no-cors'
+    });
+  } catch (err) {
+    console.warn('Google Sheets 저장 실패:', err);
+  }
+}
+
+// Google Sheets에서 종목 삭제
+async function deleteEventFromSheet(name) {
+  const url = getGasUrl();
+  if (!url) return;
+  try {
+    await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain' },
+      body: JSON.stringify({ action: 'delete', name }),
+      mode: 'no-cors'
+    });
+  } catch (err) {
+    console.warn('Google Sheets 삭제 실패:', err);
+  }
+}
+
+function saveEventToDB(data) {
+  const db = getEventDB();
+  const idx = db.findIndex(e => e.name === data.name);
+  const entry = {
+    name: data.name,
+    description: data.description || '',
+    equipCount: data.equipCount,
+    multiplier: data.multiplier || 1.0,
+    savedAt: new Date().toISOString()
+  };
+  if (idx >= 0) {
+    db[idx] = entry;
+  } else {
+    db.push(entry);
+  }
+  saveEventDBLocal(db);
+  refreshSavedEventSelect();
+  // Google Sheets에도 저장 (비동기)
+  saveEventToSheet(entry);
+}
+
+function saveCurrentEventToDB() {
+  const name = document.getElementById('newEventName').value.trim();
+  if (!name) { alert('종목 이름을 입력하세요'); return; }
+  const desc = document.getElementById('newEventDesc').value.trim();
+  const equip = parseInt(document.getElementById('newEventEquip').value);
+  const multiplier = parseFloat(document.getElementById('newEventMultiplier').value) || 1.0;
+  saveEventToDB({ name, description: desc, equipCount: equip, multiplier });
+  alert(`"${name}" 종목이 저장되었습니다.`);
+}
+
+function loadFromSavedEvent() {
+  const sel = document.getElementById('savedEventSelect');
+  const name = sel.value;
+  if (!name) return;
+  const db = getEventDB();
+  const entry = db.find(e => e.name === name);
+  if (!entry) return;
+  document.getElementById('newEventName').value = entry.name;
+  document.getElementById('newEventDesc').value = entry.description || '';
+  document.getElementById('newEventMultiplier').value = String(entry.multiplier || 1.0);
+  const equipSel = document.getElementById('newEventEquip');
+  if (equipSel.querySelector(`option[value="${entry.equipCount}"]`)) {
+    equipSel.value = String(entry.equipCount);
+  }
+  updateEventTypePreview();
+}
+
+function deleteFromDB(name) {
+  if (!confirm(`"${name}" 종목을 DB에서 삭제할까요?`)) return;
+  const db = getEventDB().filter(e => e.name !== name);
+  saveEventDBLocal(db);
+  refreshSavedEventSelect();
+  renderDBList();
+  // Google Sheets에서도 삭제
+  deleteEventFromSheet(name);
+}
+
+// Google Sheets → 로컬로 동기화 (다운로드)
+async function syncFromSheets() {
+  const url = getGasUrl();
+  if (!url) { alert('설정 탭에서 Apps Script URL을 먼저 입력하세요.'); return; }
+  try {
+    const statusEl = document.getElementById('syncStatus');
+    if (statusEl) statusEl.innerHTML = '<span style="color:var(--primary);">Google Sheets에서 불러오는 중...</span>';
+
+    const res = await fetch(url + '?action=list');
+    const data = await res.json();
+
+    if (!data.success) {
+      if (statusEl) statusEl.innerHTML = `<span style="color:var(--danger);">오류: ${data.error}</span>`;
+      return;
+    }
+
+    // Merge: 시트 데이터를 로컬에 병합
+    const localDB = getEventDB();
+    const merged = [...localDB];
+
+    data.events.forEach(sheetEvent => {
+      const idx = merged.findIndex(e => e.name === sheetEvent.name);
+      if (idx >= 0) {
+        // 시트 데이터로 덮어쓰기
+        merged[idx] = sheetEvent;
+      } else {
+        merged.push(sheetEvent);
+      }
+    });
+
+    saveEventDBLocal(merged);
+    refreshSavedEventSelect();
+    renderDBList();
+
+    if (statusEl) statusEl.innerHTML = `<span style="color:var(--success);">동기화 완료! ${data.events.length}개 종목을 불러왔습니다. (총 ${merged.length}개)</span>`;
+  } catch (err) {
+    const statusEl = document.getElementById('syncStatus');
+    if (statusEl) statusEl.innerHTML = `<span style="color:var(--danger);">동기화 실패: ${err.message}</span>`;
+  }
+}
+
+// 로컬 → Google Sheets로 전체 업로드
+async function syncToSheets() {
+  const url = getGasUrl();
+  if (!url) { alert('설정 탭에서 Apps Script URL을 먼저 입력하세요.'); return; }
+  const db = getEventDB();
+  if (db.length === 0) { alert('로컬에 저장된 종목이 없습니다.'); return; }
+
+  const statusEl = document.getElementById('syncStatus');
+  if (statusEl) statusEl.innerHTML = '<span style="color:var(--primary);">Google Sheets에 업로드 중...</span>';
+
+  try {
+    // no-cors mode에서는 응답을 읽을 수 없으므로 redirect 방식 사용
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain' },
+      body: JSON.stringify({ action: 'saveBulk', events: db }),
+      mode: 'no-cors'
+    });
+
+    if (statusEl) statusEl.innerHTML = `<span style="color:var(--success);">업로드 요청 완료! ${db.length}개 종목을 전송했습니다. 시트를 확인하세요.</span>`;
+  } catch (err) {
+    if (statusEl) statusEl.innerHTML = `<span style="color:var(--danger);">업로드 실패: ${err.message}</span>`;
+  }
+}
+
+function refreshSavedEventSelect() {
+  const sel = document.getElementById('savedEventSelect');
+  if (!sel) return;
+  const db = getEventDB();
+  sel.innerHTML = '<option value="">-- 직접 입력 또는 저장된 종목 선택 --</option>';
+  db.sort((a, b) => a.name.localeCompare(b.name, 'ko')).forEach(e => {
+    const opt = document.createElement('option');
+    opt.value = e.name;
+    opt.textContent = `${e.name} (장비${e.equipCount}개, x${e.multiplier || 1.0})`;
+    sel.appendChild(opt);
+  });
+}
+
+function renderDBList() {
+  const el = document.getElementById('dbList');
+  if (!el) return;
+  const db = getEventDB();
+  const badge = document.getElementById('dbCountBadge');
+  if (badge) badge.textContent = `${db.length}개`;
+  if (db.length === 0) {
+    el.innerHTML = '<p style="color:var(--text-light);font-size:0.85rem;">저장된 종목이 없습니다.</p>';
+    return;
+  }
+  el.innerHTML = db.sort((a, b) => a.name.localeCompare(b.name, 'ko')).map(e => `
+    <div style="display:flex;align-items:flex-start;gap:10px;padding:10px;border:1px solid var(--border);border-radius:8px;margin-bottom:6px;background:#fafbfc;">
+      <div style="flex:1;">
+        <div style="font-weight:600;font-size:0.92rem;">${e.name}
+          ${e.multiplier && e.multiplier !== 1.0 ? `<span class="type-badge" style="background:#fff3cd;color:#856404;">x${e.multiplier}</span>` : ''}
+        </div>
+        ${e.description ? `<div style="font-size:0.82rem;color:var(--text-light);margin-top:4px;line-height:1.4;">${e.description.replace(/\n/g, '<br>')}</div>` : ''}
+        <div style="font-size:0.75rem;color:var(--silver);margin-top:4px;">장비 ${e.equipCount}개</div>
+      </div>
+      <button class="btn btn-sm btn-danger" onclick="deleteFromDB('${e.name.replace(/'/g, "\\'")}')">삭제</button>
+    </div>
+  `).join('');
+}
+
+function removeEvent(id) {
+  state.events = state.events.filter(e => e.id !== id);
+  renderEventList();
+}
+
+function moveEvent(id, dir) {
+  const idx = state.events.findIndex(e => e.id === id);
+  const newIdx = idx + dir;
+  if (newIdx < 0 || newIdx >= state.events.length) return;
+  [state.events[idx], state.events[newIdx]] = [state.events[newIdx], state.events[idx]];
+  renderEventList();
+}
+
+function renderEventList() {
+  const el = document.getElementById('eventList');
+  document.getElementById('eventCountBadge').textContent = `${state.events.length}개`;
+
+  if (state.events.length === 0) {
+    el.innerHTML = `<div class="empty-state"><div class="icon">+</div><p>종목을 추가하거나 기본 종목을 불러오세요</p></div>`;
+    return;
+  }
+
+  el.innerHTML = state.events.map((ev, i) => {
+    const mult = ev.multiplier || 1.0;
+    const multLabel = mult === 1.0 ? '' : `<span class="type-badge" style="background:#fff3cd;color:#856404;">x${mult} 배점</span>`;
+    const descHtml = ev.description
+      ? `<div class="event-desc" id="desc_${ev.id}" style="display:none;margin-top:8px;padding:10px 12px;background:#f0f4ff;border-radius:8px;font-size:0.84rem;color:#333;line-height:1.5;border-left:3px solid var(--primary);">
+          ${ev.description.replace(/\n/g, '<br>')}
+        </div>`
+      : '';
+    const descToggle = ev.description
+      ? `<button class="btn btn-sm btn-outline" onclick="toggleDesc(${ev.id})" style="font-size:0.72rem;padding:2px 8px;" title="규칙 보기">규칙</button>`
+      : '';
+    return `
+    <div class="event-item" style="flex-wrap:wrap;">
+      <div class="event-num">${i + 1}</div>
+      <div class="event-info" style="flex:1;min-width:200px;">
+        <div class="name">${ev.name} ${multLabel} ${descToggle}</div>
+        <div class="meta">
+          장비:
+          <select onchange="setEquipCount(${ev.id}, this.value)" style="width:60px;padding:2px 4px;font-size:0.8rem;border-radius:4px;">
+            ${Array.from({length: state.teamCount + 2}, (_, k) => k + 1).map(n => `<option value="${n}" ${ev.equipCount===n?'selected':''}>${n}개</option>`).join('')}
+          </select>
+          |
+          <span class="type-badge ${ev.type === 'A' ? 'type-a' : 'type-b'}">
+            유형 ${ev.type}: ${ev.type === 'A' ? '동시 대결' : '라운드로빈 (' + ev.matches.length + '경기)'}
+          </span>
+          | 배수:
+          <select onchange="setMultiplier(${ev.id}, this.value)" style="width:70px;padding:2px 4px;font-size:0.8rem;border-radius:4px;">
+            ${[1.0,1.5,2.0,2.5,3.0].map(m => `<option value="${m}" ${mult===m?'selected':''}>x${m}</option>`).join('')}
+          </select>
+        </div>
+        ${descHtml}
+      </div>
+      <div class="event-actions">
+        <button class="btn btn-sm btn-outline" onclick="moveEvent(${ev.id},-1)" ${i===0?'disabled':''}>&#9650;</button>
+        <button class="btn btn-sm btn-outline" onclick="moveEvent(${ev.id},1)" ${i===state.events.length-1?'disabled':''}>&#9660;</button>
+        <button class="btn btn-sm btn-danger" onclick="removeEvent(${ev.id})">&#10005;</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ==================== Competition ====================
+function renderCompetition() {
+  const div = document.getElementById('competitionContent');
+
+  if (state.teams.length === 0 || state.events.length === 0) {
+    div.innerHTML = `<div class="empty-state"><div class="icon">...</div>
+      <p>설정 탭에서 반 수를 설정하고, 종목 관리 탭에서 종목을 추가해주세요.</p></div>`;
+    return;
+  }
+
+  const completedCount = state.events.filter(ev => isEventComplete(ev)).length;
+  let html = `
+    <div class="alert alert-info">
+      진행률: ${completedCount} / ${state.events.length} 종목 완료
+      <div class="progress-bar"><div class="progress-fill" style="width:${(completedCount/state.events.length*100)}%"></div></div>
+    </div>
+  `;
+
+  state.events.forEach((ev, ei) => {
+    const complete = isEventComplete(ev);
+    html += `<div class="event-section">
+      <div class="event-section-header" style="${complete ? 'background:linear-gradient(135deg,#2ec4b6,#20a090)' : ''}">
+        <h3>${ei + 1}. ${ev.name}</h3>
+        <span class="type-badge" style="background:rgba(255,255,255,0.2);color:white">
+          ${ev.type === 'A' ? '동시 대결' : '라운드로빈'}${ev.multiplier && ev.multiplier !== 1.0 ? ' | x' + ev.multiplier + ' 배점' : ''} | ${complete ? 'DONE' : '진행중'}
+        </span>
+      </div>
+      <div class="event-section-body">`;
+
+    if (ev.description) {
+      html += `<div style="padding:8px 12px;margin-bottom:12px;background:#f0f4ff;border-radius:8px;font-size:0.84rem;color:#333;line-height:1.5;border-left:3px solid var(--primary);">
+        ${ev.description.replace(/\n/g, '<br>')}
+      </div>`;
+    }
+
+    if (ev.type === 'A') {
+      html += renderSimultaneousMatch(ev, ei);
+    } else {
+      html += renderRoundRobinMatches(ev, ei);
+    }
+
+    // Show event result summary
+    if (complete) {
+      const ranking = calcEventRanking(ev);
+      html += `<div class="alert alert-success" style="margin-top:12px;">
+        <strong>결과:</strong> `;
+      ranking.forEach((r, ri) => {
+        const team = state.teams.find(t => t.id === r.teamId);
+        html += `${ri + 1}위 ${team.name} (${state.scoreTable[ri]}점) `;
+      });
+      html += `</div>`;
+    }
+
+    html += `</div></div>`;
+  });
+
+  div.innerHTML = html;
+}
+
+function renderSimultaneousMatch(ev, ei) {
+  let html = `<p style="font-size:0.85rem;color:var(--text-light);margin-bottom:12px;">각 팀의 순위를 선택하세요</p>`;
+  html += `<div class="match-card ${ev.results['sim'] ? 'completed' : ''}">`;
+  html += `<div class="rank-select">`;
+
+  // Collect already-taken ranks
+  const simResults = ev.results['sim'] || {};
+  const takenRanks = {};
+  Object.entries(simResults).forEach(([tid, rank]) => {
+    takenRanks[rank] = parseInt(tid);
+  });
+
+  state.teams.forEach(team => {
+    const savedRank = simResults[team.id] || '';
+    const isAutoFilled = simResults[`_auto_${team.id}`];
+
+    html += `<div style="text-align:center;margin:4px 8px;">
+      <div style="font-weight:600;margin-bottom:4px;color:${team.color}">${team.name}</div>
+      <select onchange="setSimRank(${ev.id}, ${team.id}, this.value)" style="width:80px;${isAutoFilled ? 'background:#d4edda;font-weight:700;' : ''}">
+        <option value="">순위</option>`;
+    for (let r = 1; r <= state.teamCount; r++) {
+      // Show option if: it's this team's current selection, or it's not taken by another team
+      const takenBy = takenRanks[r];
+      const isAvailable = (takenBy === undefined || takenBy === team.id);
+      if (isAvailable) {
+        html += `<option value="${r}" ${savedRank == r ? 'selected' : ''}>${r}위</option>`;
+      }
+    }
+    html += `</select>`;
+    if (isAutoFilled) {
+      html += `<div style="font-size:0.72rem;color:var(--success);margin-top:2px;">자동 배정</div>`;
+    }
+    html += `</div>`;
+  });
+  html += `</div>`;
+  html += `<div style="text-align:center;margin-top:12px;">
+    <button class="btn btn-sm btn-success" onclick="confirmSimResult(${ev.id})">결과 확정</button>
+    <button class="btn btn-sm btn-outline" onclick="resetEventResult(${ev.id})" style="margin-left:4px;">초기화</button>
+  </div>`;
+  html += `</div>`;
+  return html;
+}
+
+function renderRoundRobinMatches(ev, ei) {
+  let html = `<p style="font-size:0.85rem;color:var(--text-light);margin-bottom:12px;">
+    각 대결의 승리팀을 선택하세요 (총 ${ev.matches.length}경기)</p>`;
+
+  ev.matches.forEach((match, mi) => {
+    const t1 = state.teams.find(t => t.id === match.teams[0]);
+    const t2 = state.teams.find(t => t.id === match.teams[1]);
+    const winner = ev.results[`m_${match.id}`];
+    const hasResult = winner !== undefined;
+
+    html += `<div class="match-card ${hasResult ? 'completed' : ''}">
+      <div class="match-header">
+        <span style="font-size:0.8rem;color:var(--text-light);">경기 ${mi + 1}</span>
+        <span class="status-dot ${hasResult ? 'done' : 'pending'}"></span>
+      </div>
+      <div class="match-teams">
+        <span class="team-name ${winner === t1.id ? 'winner' : ''}" style="border:2px solid ${t1.color}">
+          ${t1.name}
+        </span>
+        <span class="vs">VS</span>
+        <span class="team-name ${winner === t2.id ? 'winner' : ''}" style="border:2px solid ${t2.color}">
+          ${t2.name}
+        </span>
+      </div>
+      <div style="text-align:center;margin-top:10px;display:flex;gap:6px;justify-content:center;flex-wrap:wrap;">
+        <button class="btn btn-sm ${winner === t1.id ? 'btn-primary' : 'btn-outline'}"
+          onclick="setMatchWinner(${ev.id}, ${match.id}, ${t1.id})">${t1.name} 승</button>
+        <button class="btn btn-sm ${winner === t2.id ? 'btn-accent' : 'btn-outline'}"
+          onclick="setMatchWinner(${ev.id}, ${match.id}, ${t2.id})">${t2.name} 승</button>
+      </div>
+    </div>`;
+  });
+
+  // Show round-robin standings
+  if (Object.keys(ev.results).length > 0) {
+    const wins = calcRoundRobinWins(ev);
+    html += `<div style="margin-top:12px;"><strong style="font-size:0.85rem;">승점 현황:</strong>`;
+    html += `<div style="display:flex;gap:12px;margin-top:6px;flex-wrap:wrap;">`;
+    state.teams.forEach(team => {
+      const w = wins[team.id] || 0;
+      html += `<span style="font-size:0.85rem;color:${team.color};font-weight:600;">${team.name}: ${w}승점</span>`;
+    });
+    html += `</div></div>`;
+  }
+
+  html += `<div style="text-align:center;margin-top:8px;">
+    <button class="btn btn-sm btn-outline" onclick="resetEventResult(${ev.id})">초기화</button>
+  </div>`;
+
+  return html;
+}
+
+// ==================== Score Logic ====================
+function setSimRank(eventId, teamId, rank) {
+  const ev = state.events.find(e => e.id === eventId);
+  if (!ev.results['sim']) ev.results['sim'] = {};
+
+  // Clear any previous auto-fill flags
+  state.teams.forEach(t => delete ev.results['sim'][`_auto_${t.id}`]);
+
+  if (rank === '') {
+    delete ev.results['sim'][teamId];
+  } else {
+    ev.results['sim'][teamId] = parseInt(rank);
+  }
+
+  // Auto-fill: if only 1 team has no rank, assign the remaining rank automatically
+  const allRanks = Array.from({ length: state.teamCount }, (_, i) => i + 1);
+  const assignedTeams = state.teams.filter(t => ev.results['sim'][t.id] !== undefined);
+  const unassignedTeams = state.teams.filter(t => ev.results['sim'][t.id] === undefined);
+  const usedRanks = assignedTeams.map(t => ev.results['sim'][t.id]);
+  const remainingRanks = allRanks.filter(r => !usedRanks.includes(r));
+
+  if (unassignedTeams.length === 1 && remainingRanks.length === 1) {
+    ev.results['sim'][unassignedTeams[0].id] = remainingRanks[0];
+    ev.results['sim'][`_auto_${unassignedTeams[0].id}`] = true;
+  }
+
+  renderCompetition();
+}
+
+function confirmSimResult(eventId) {
+  const ev = state.events.find(e => e.id === eventId);
+  const r = ev.results['sim'];
+  if (!r) { alert('모든 팀의 순위를 선택해주세요.'); return; }
+
+  // Filter out auto-fill flags (_auto_*) to get only real rank entries
+  const rankEntries = Object.entries(r).filter(([k]) => !k.startsWith('_auto_'));
+  if (rankEntries.length !== state.teamCount) {
+    alert('모든 팀의 순위를 선택해주세요.');
+    return;
+  }
+  // Check for duplicate ranks
+  const ranks = rankEntries.map(([, v]) => v);
+  if (new Set(ranks).size !== ranks.length) {
+    alert('동일한 순위가 있습니다. 순위를 다시 확인해주세요.');
+    return;
+  }
+  // Clean up auto-fill flags
+  state.teams.forEach(t => delete r[`_auto_${t.id}`]);
+  renderCompetition();
+}
+
+function setMatchWinner(eventId, matchId, winnerId) {
+  const ev = state.events.find(e => e.id === eventId);
+  ev.results[`m_${matchId}`] = winnerId;
+  renderCompetition();
+}
+
+function resetEventResult(eventId) {
+  const ev = state.events.find(e => e.id === eventId);
+  ev.results = {};
+  renderCompetition();
+}
+
+function isEventComplete(ev) {
+  if (ev.type === 'A') {
+    const r = ev.results['sim'];
+    return r && Object.keys(r).filter(k => !k.startsWith('_auto_')).length === state.teamCount;
+  } else {
+    return ev.matches.every(m => ev.results[`m_${m.id}`] !== undefined);
+  }
+}
+
+function calcRoundRobinWins(ev) {
+  const wins = {};
+  state.teams.forEach(t => wins[t.id] = 0);
+  ev.matches.forEach(m => {
+    const winner = ev.results[`m_${m.id}`];
+    if (winner !== undefined) {
+      wins[winner] = (wins[winner] || 0) + 2;
+    }
+  });
+  return wins;
+}
+
+function calcEventRanking(ev) {
+  if (ev.type === 'A') {
+    const r = ev.results['sim'];
+    if (!r) return [];
+    return Object.entries(r)
+      .filter(([k]) => !k.startsWith('_auto_'))
+      .map(([tid, rank]) => ({ teamId: parseInt(tid), rank }))
+      .sort((a, b) => a.rank - b.rank);
+  } else {
+    const wins = calcRoundRobinWins(ev);
+    return Object.entries(wins)
+      .map(([tid, w]) => ({ teamId: parseInt(tid), wins: w }))
+      .sort((a, b) => b.wins - a.wins)
+      .map((item, idx) => ({ ...item, rank: idx + 1 }));
+  }
+}
+
+function getTeamEventScore(ev, teamId) {
+  if (!isEventComplete(ev)) return 0;
+  const ranking = calcEventRanking(ev);
+  const idx = ranking.findIndex(r => r.teamId === teamId);
+  const baseScore = idx >= 0 ? (state.scoreTable[idx] || 0) : 0;
+  const multiplier = ev.multiplier || 1.0;
+  return Math.round(baseScore * multiplier);
+}
+
+function getTeamTotalScore(teamId) {
+  return state.events.reduce((sum, ev) => sum + getTeamEventScore(ev, teamId), 0);
+}
+
+// ==================== Dashboard ====================
+function renderDashboard() {
+  const div = document.getElementById('dashboardContent');
+
+  if (state.teams.length === 0 || state.events.length === 0) {
+    div.innerHTML = `<div class="empty-state"><div class="icon">...</div><p>설정과 종목을 먼저 등록해주세요</p></div>`;
+    return;
+  }
+
+  const completedCount = state.events.filter(ev => isEventComplete(ev)).length;
+  const maxPossible = state.scoreTable[0] * state.events.length;
+
+  let html = `
+    <div class="dashboard-grid">
+      <div class="stat-card">
+        <div class="stat-value">${state.events.length}</div>
+        <div class="stat-label">총 종목 수</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">${completedCount}</div>
+        <div class="stat-label">완료 종목</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">${state.events.length - completedCount}</div>
+        <div class="stat-label">남은 종목</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">${maxPossible}</div>
+        <div class="stat-label">만점</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>실시간 순위</h2>`;
+
+  // Bar chart
+  const scores = state.teams.map(t => ({ team: t, score: getTeamTotalScore(t.id) }));
+  const maxScore = Math.max(...scores.map(s => s.score), 1);
+
+  html += `<div class="bar-chart">`;
+  scores.sort((a, b) => b.score - a.score).forEach(s => {
+    const height = Math.max(20, (s.score / maxScore) * 160);
+    html += `<div class="bar-item">
+      <div class="bar" style="height:${height}px;background:${s.team.color};">
+        <div class="bar-value" style="color:${s.team.color}">${s.score}</div>
+      </div>
+      <div class="bar-label">${s.team.name}</div>
+    </div>`;
+  });
+  html += `</div></div>`;
+
+  // Score table
+  html += `<div class="card"><h2>종목별 점수표</h2>`;
+  html += `<div style="overflow-x:auto;">`;
+  html += `<table class="score-table"><thead><tr><th>종목</th>`;
+  state.teams.forEach(t => {
+    html += `<th style="color:white;">${t.name}</th>`;
+  });
+  html += `</tr></thead><tbody>`;
+
+  state.events.forEach((ev, ei) => {
+    html += `<tr><td style="text-align:left;font-weight:600;">${ei + 1}. ${ev.name}</td>`;
+    state.teams.forEach(t => {
+      const score = getTeamEventScore(ev, t.id);
+      const complete = isEventComplete(ev);
+      html += `<td style="font-weight:${complete ? '700' : '400'};color:${complete ? 'inherit' : 'var(--text-light)'}">
+        ${complete ? score : '-'}</td>`;
+    });
+    html += `</tr>`;
+  });
+
+  // Total row
+  html += `<tr class="total-row"><td style="text-align:left;">합계</td>`;
+  const totals = state.teams.map(t => getTeamTotalScore(t.id));
+  const maxTotal = Math.max(...totals);
+  state.teams.forEach((t, i) => {
+    const isMax = totals[i] === maxTotal && totals[i] > 0;
+    html += `<td style="${isMax ? 'color:var(--gold);font-size:1.2rem;' : ''}">${totals[i]}</td>`;
+  });
+  html += `</tr></tbody></table></div></div>`;
+
+  // Event progress
+  html += `<div class="card"><h2>종목 진행 현황</h2>`;
+  state.events.forEach((ev, i) => {
+    const complete = isEventComplete(ev);
+    html += `<div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--border);">
+      <span class="status-dot ${complete ? 'done' : 'pending'}"></span>
+      <span style="font-weight:600;">${i + 1}. ${ev.name}</span>
+      <span class="type-badge ${ev.type === 'A' ? 'type-a' : 'type-b'}">${ev.type}</span>
+      <span style="margin-left:auto;font-size:0.82rem;color:${complete ? 'var(--success)' : 'var(--text-light)'}">
+        ${complete ? '완료' : '대기중'}
+      </span>
+    </div>`;
+  });
+  html += `</div>`;
+
+  div.innerHTML = html;
+}
+
+// ==================== Results ====================
+function renderResults() {
+  const div = document.getElementById('resultsContent');
+
+  if (state.teams.length === 0 || state.events.length === 0) {
+    div.innerHTML = `<div class="empty-state"><div class="icon">...</div><p>설정과 종목을 먼저 등록해주세요</p></div>`;
+    return;
+  }
+
+  const completedCount = state.events.filter(ev => isEventComplete(ev)).length;
+  const allDone = completedCount === state.events.length;
+
+  let html = '';
+
+  if (!allDone) {
+    html += `<div class="alert alert-warning">
+      아직 ${state.events.length - completedCount}개 종목이 남았습니다.
+      모든 경기 완료 후 최종 결과가 확정됩니다. (현재까지 결과 미리보기)
+    </div>`;
+  }
+
+  // Ranking
+  const ranked = state.teams.map(t => ({
+    team: t,
+    total: getTeamTotalScore(t.id),
+    firsts: state.events.filter(ev => {
+      if (!isEventComplete(ev)) return false;
+      const ranking = calcEventRanking(ev);
+      return ranking[0] && ranking[0].teamId === t.id;
+    }).length
+  })).sort((a, b) => b.total - a.total || b.firsts - a.firsts);
+
+  // Podium (top 3)
+  if (ranked.length >= 2) {
+    const podiumData = ranked.slice(0, Math.min(3, ranked.length));
+    html += `<div class="card"><h2>${allDone ? '최종 순위' : '현재 순위 (잠정)'}</h2>`;
+    html += `<div class="podium">`;
+
+    const podiumClasses = ['podium-1', 'podium-2', 'podium-3'];
+    const medals = ['1st', '2nd', '3rd'];
+
+    podiumData.forEach((item, i) => {
+      html += `<div class="podium-item ${podiumClasses[i]}">
+        <div class="podium-rank">${medals[i]}</div>
+        <div class="podium-team">${item.team.name}</div>
+        <div class="podium-score">${item.total}점</div>
+      </div>`;
+    });
+    html += `</div></div>`;
+  }
+
+  // Full ranking table
+  html += `<div class="card"><h2>종합 성적표</h2>`;
+  html += `<div style="overflow-x:auto;">`;
+  html += `<table class="score-table"><thead><tr>
+    <th>순위</th><th>팀</th>`;
+  state.events.forEach((ev, i) => {
+    const multTag = ev.multiplier && ev.multiplier !== 1.0 ? `<br><span style="color:#ffd60a;font-size:0.65rem;">x${ev.multiplier}</span>` : '';
+    html += `<th style="font-size:0.75rem">${i + 1}.${ev.name.substring(0, 4)}${multTag}</th>`;
+  });
+  html += `<th>합계</th><th>1위 횟수</th></tr></thead><tbody>`;
+
+  ranked.forEach((item, ri) => {
+    const rankClass = ri === 0 ? 'rank-1' : ri === 1 ? 'rank-2' : ri === 2 ? 'rank-3' : '';
+    html += `<tr>
+      <td class="${rankClass}" style="font-weight:800;font-size:1.1rem;">${ri + 1}</td>
+      <td style="font-weight:700;color:${item.team.color}">${item.team.name}</td>`;
+    state.events.forEach(ev => {
+      const score = getTeamEventScore(ev, item.team.id);
+      const complete = isEventComplete(ev);
+      const isFirst = complete && calcEventRanking(ev)[0]?.teamId === item.team.id;
+      html += `<td style="font-weight:${isFirst ? '800' : '400'};${isFirst ? 'color:var(--primary)' : ''}">
+        ${complete ? score : '-'}</td>`;
+    });
+    html += `<td style="font-weight:800;font-size:1.05rem;">${item.total}</td>
+      <td>${item.firsts}</td></tr>`;
+  });
+  html += `</tbody></table></div></div>`;
+
+  // Winner announcement
+  if (allDone && ranked.length > 0) {
+    const winner = ranked[0];
+    html += `<div class="card" style="text-align:center;background:linear-gradient(135deg,#ffd60a22,#ffd60a11);border-color:#ffd60a;">
+      <h2 style="font-size:1.5rem;color:#856404;">우승</h2>
+      <div style="font-size:2.5rem;font-weight:900;color:${winner.team.color};margin:12px 0;">
+        ${winner.team.name}
+      </div>
+      <div style="font-size:1.2rem;color:var(--text-light);">총점 ${winner.total}점</div>
+      <div style="margin-top:16px;">
+        <button class="btn btn-accent" onclick="celebrate()">축하 효과!</button>
+        <button class="btn btn-outline" onclick="printResults()" style="margin-left:8px;">인쇄하기</button>
+      </div>
+    </div>`;
+  }
+
+  // Data management
+  html += `<div class="card">
+    <h2>데이터 관리</h2>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button class="btn btn-primary btn-sm" onclick="exportData()">데이터 내보내기 (JSON)</button>
+      <button class="btn btn-outline btn-sm" onclick="document.getElementById('importFile').click()">데이터 가져오기</button>
+      <input type="file" id="importFile" accept=".json" style="display:none" onchange="importData(event)">
+      <button class="btn btn-danger btn-sm" onclick="if(confirm('모든 데이터를 초기화할까요?')){resetAll();}">전체 초기화</button>
+    </div>
+  </div>`;
+
+  div.innerHTML = html;
+
+  if (allDone) celebrate();
+}
+
+// ==================== Utilities ====================
+function celebrate() {
+  const colors = ['#ffd60a','#f72585','#4361ee','#2ec4b6','#ff9f1c','#7209b7'];
+  for (let i = 0; i < 50; i++) {
+    const c = document.createElement('div');
+    c.className = 'confetti';
+    c.style.left = Math.random() * 100 + 'vw';
+    c.style.background = colors[Math.floor(Math.random() * colors.length)];
+    c.style.animationDelay = Math.random() * 2 + 's';
+    c.style.animationDuration = (2 + Math.random() * 2) + 's';
+    const shapes = ['50%', '0'];
+    c.style.borderRadius = shapes[Math.floor(Math.random() * 2)];
+    c.style.width = (6 + Math.random() * 8) + 'px';
+    c.style.height = (6 + Math.random() * 8) + 'px';
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 4000);
+  }
+}
+
+function printResults() {
+  window.print();
+}
+
+function exportData() {
+  const data = JSON.stringify(state, null, 2);
+  const blob = new Blob([data], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `${state.title}_결과_${new Date().toISOString().slice(0, 10)}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function importData(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    try {
+      const data = JSON.parse(e.target.result);
+      Object.assign(state, data);
+      document.getElementById('appTitle').textContent = state.title;
+      renderEventList();
+      alert('데이터를 성공적으로 불러왔습니다!');
+    } catch (err) {
+      alert('파일을 읽는 중 오류가 발생했습니다.');
+    }
+  };
+  reader.readAsText(file);
+}
+
+function resetAll() {
+  state.events = [];
+  state.teams = [];
+  state.scoreTable = [];
+  renderEventList();
+  renderCompetition();
+  renderDashboard();
+  renderResults();
+  updateSetupUI();
+}
+</script>
+</body>
+</html>
